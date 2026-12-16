@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Sales Dashboard — 2025</title>
+  <meta name="description" content="Beginner-friendly Excel dashboard project: synthetic retail sales analysed with SUMIF, COUNTIF, AVERAGEIF and VLOOKUP, mirrored on an offline web page.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Excel portfolio project · Synthetic data</p>
+    <h1>Retail Sales Dashboard — 2025</h1>
+    <p class="lede">
+      480 made-up retail orders across five Malta store locations, summarised
+      in an Excel workbook with live <strong>SUMIF</strong>,
+      <strong>COUNTIF</strong>, <strong>AVERAGEIF</strong> and
+      <strong>VLOOKUP</strong> formulas — and mirrored here so the results
+      can be viewed in a browser. Every number on this page matches the
+      workbook and the Python analysis exactly.
+    </p>
+    <p class="author">By MD Ashraful Islam Anik · ICT student, Malta</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="kpi-heading">
+      <h2 id="kpi-heading">Headline KPIs</h2>
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <p class="kpi-label">Total revenue</p>
+          <p class="kpi-value">€33,581.85</p>
+          <p class="kpi-note">=SUM(Sales_Data!I2:I481)</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Total orders</p>
+          <p class="kpi-value">480</p>
+          <p class="kpi-note">=COUNTA(Sales_Data!A2:A481)</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Units sold</p>
+          <p class="kpi-value">915</p>
+          <p class="kpi-note">=SUM(Sales_Data!G2:G481)</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Average order value</p>
+          <p class="kpi-value">€69.96</p>
+          <p class="kpi-note">=AVERAGE(Sales_Data!I2:I481)</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Average unit price</p>
+          <p class="kpi-value">€36.70</p>
+          <p class="kpi-note">Total revenue ÷ units sold</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Best month</p>
+          <p class="kpi-value">December</p>
+          <p class="kpi-note">€4,473.82 from 55 orders</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="chart-grid" aria-label="Charts">
+      <article class="panel">
+        <h2>Revenue by category</h2>
+        <p class="panel-note">
+          Sports leads with €9,624.76 (28.7% of revenue), followed by
+          Electronics at €8,868.54 (26.4%). Beauty is smallest at
+          €2,392.17 (7.1%) because its items are low-priced.
+        </p>
+        <canvas id="categoryChart" height="320" role="img"
+          aria-label="Bar chart of revenue by category: Sports 9,624.76 euros, Electronics 8,868.54, Clothing 8,133.13, Home and Living 4,563.25, Beauty 2,392.17.">
+          Revenue by category: Sports €9,624.76, Electronics €8,868.54,
+          Clothing €8,133.13, Home &amp; Living €4,563.25, Beauty €2,392.17.
+        </canvas>
+      </article>
+
+      <article class="panel">
+        <h2>Monthly revenue</h2>
+        <p class="panel-note">
+          December is the strongest month (€4,473.82). The year is uneven —
+          February (€3,379.06) and July (€3,276.97) also spike, while March
+          (€1,287.54) is the quietest month.
+        </p>
+        <canvas id="monthlyChart" height="320" role="img"
+          aria-label="Line chart of monthly revenue in 2025, rising to a December peak of 4,473.82 euros.">
+          Monthly revenue peaks in December 2025 at €4,473.82.
+        </canvas>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="store-heading">
+      <h2 id="store-heading">Revenue by store</h2>
+      <p class="panel-note">
+        Valletta (€8,416.75, 25.1%) and Birkirkara (€8,265.78, 24.6%) are
+        close at the top. Qormi records the least revenue (€4,538.78)
+        mainly because it has the fewest orders (64).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Store</th>
+              <th scope="col">Orders</th>
+              <th scope="col">Units</th>
+              <th scope="col">Revenue</th>
+              <th scope="col">Share</th>
+              <th scope="col">Avg order</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Valletta</td><td>118</td><td>225</td><td>€8,416.75</td><td>25.1%</td><td>€71.33</td></tr>
+            <tr><td>Birkirkara</td><td>116</td><td>222</td><td>€8,265.78</td><td>24.6%</td><td>€71.26</td></tr>
+            <tr><td>Sliema</td><td>89</td><td>175</td><td>€6,544.25</td><td>19.5%</td><td>€73.53</td></tr>
+            <tr><td>St Julian's</td><td>93</td><td>171</td><td>€5,816.29</td><td>17.3%</td><td>€62.54</td></tr>
+            <tr><td>Qormi</td><td>64</td><td>122</td><td>€4,538.78</td><td>13.5%</td><td>€70.92</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>Total</td><td>480</td><td>915</td><td>€33,581.85</td><td>100.0%</td><td>€69.96</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="panel-note">
+        Top product overall: <strong>Running Shoes</strong> — €6,559.18
+        from 38 orders (82 units). In the workbook, typing a product name
+        into the yellow cell on the Summary sheet looks up its category and
+        price with VLOOKUP and totals its orders and revenue with COUNTIF
+        and SUMIF.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="formulas-heading">
+      <h2 id="formulas-heading">Which Excel formulas are used where</h2>
+      <p class="panel-note">
+        Open <code>excel/sales_dashboard.xlsx</code> and click any figure on
+        the Summary sheet to see its formula. Nothing is typed in by hand —
+        edit the raw data and the whole dashboard recalculates.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Formula</th>
+              <th scope="col">Where it is used</th>
+              <th scope="col">Example from this workbook</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>SUM</code></td>
+              <td>Total revenue and units sold KPIs</td>
+              <td><code>=SUM(Sales_Data!I2:I481)</code></td>
+            </tr>
+            <tr>
+              <td><code>COUNTA</code></td>
+              <td>Total orders KPI (counts order IDs)</td>
+              <td><code>=COUNTA(Sales_Data!A2:A481)</code></td>
+            </tr>
+            <tr>
+              <td><code>AVERAGE</code></td>
+              <td>Average order value KPI</td>
+              <td><code>=AVERAGE(Sales_Data!I2:I481)</code></td>
+            </tr>
+            <tr>
+              <td><code>MIN</code> / <code>MAX</code></td>
+              <td>First and last order dates</td>
+              <td><code>=MIN(Sales_Data!B2:B481)</code></td>
+            </tr>
+            <tr>
+              <td><code>SUMIF</code></td>
+              <td>Units and revenue in the category, store, month and salesperson tables</td>
+              <td><code>=SUMIF(Sales_Data!$D$2:$D$481,$A15,Sales_Data!$I$2:$I$481)</code></td>
+            </tr>
+            <tr>
+              <td><code>COUNTIF</code></td>
+              <td>Orders column in every breakdown table</td>
+              <td><code>=COUNTIF(Sales_Data!$D$2:$D$481,$A15)</code></td>
+            </tr>
+            <tr>
+              <td><code>AVERAGEIF</code></td>
+              <td>“Avg order” column in every breakdown table</td>
+              <td><code>=AVERAGEIF(Sales_Data!$D$2:$D$481,$A15,Sales_Data!$I$2:$I$481)</code></td>
+            </tr>
+            <tr>
+              <td><code>VLOOKUP</code> + <code>IFERROR</code></td>
+              <td>Product lookup demo: category and list price for the typed product</td>
+              <td><code>=IFERROR(VLOOKUP($B$58,Product_Lookup!$A$4:$C$23,2,FALSE),"Product not found")</code></td>
+            </tr>
+            <tr>
+              <td><code>TEXT</code></td>
+              <td>Month helper column on Sales_Data, so monthly totals can use SUMIF</td>
+              <td><code>=TEXT(B2,"yyyy-mm")</code></td>
+            </tr>
+            <tr>
+              <td>Arithmetic</td>
+              <td>Revenue per order; share of total; average unit price</td>
+              <td><code>=G2*H2</code> · <code>=D15/$B$5</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="panel-note">
+        Newer Microsoft 365 Excel also offers <code>XLOOKUP</code>, which
+        does the same job as VLOOKUP with clearer syntax. This workbook
+        uses VLOOKUP so it also works in older Excel and LibreOffice.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this project</h2>
+      <ul class="about-list">
+        <li><strong>Synthetic data:</strong> all 480 orders in
+          <code>data/sales.csv</code> are made up for learning. Store names
+          are real Malta locations; the sales figures are not.</li>
+        <li><strong>Workbook:</strong> <code>excel/sales_dashboard.xlsx</code>
+          has four sheets — Summary, Sales_Data, Product_Lookup and
+          How_to_Use — with filters, frozen panes, currency/percentage
+          formatting and conditional formatting.</li>
+        <li><strong>Python check:</strong> <code>analysis/analyze.py</code>
+          (standard library only) recomputes every KPI from the CSV and
+          writes <code>analysis/insights.md</code>, proving the Excel
+          formulas and this page agree.</li>
+        <li><strong>Offline page:</strong> this dashboard uses plain HTML,
+          CSS and canvas charts with no external libraries, so it works
+          with no internet connection.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Excel Sales Dashboard · MD Ashraful Islam Anik · Synthetic data for
+      learning purposes.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
